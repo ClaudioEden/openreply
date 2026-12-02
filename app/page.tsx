@@ -19,7 +19,7 @@ import { SiteFooter, SiteHeader, siteClass } from "@/components/site/shell";
 import "./site.css";
 
 export const metadata: Metadata = {
-  title: "W3Insta - Automação de comentários e DMs do Instagram",
+  title: "W3Pulse - Automação de comentários e DMs do Instagram",
   description:
     "Transforme comentários com palavra-chave no Instagram em respostas privadas automáticas, com links rastreados, inbox e relatórios. Pela API oficial do Instagram.",
 };
@@ -31,11 +31,11 @@ const faqs: Array<{ q: string; a: React.ReactNode }> = [
   },
   {
     q: "Preciso passar a senha do meu Instagram?",
-    a: "Não. A conexão é feita pelo login oficial da Meta. O W3Insta nunca pede nem guarda a sua senha.",
+    a: "Não. A conexão é feita pelo login oficial da Meta. O W3Pulse nunca pede nem guarda a sua senha.",
   },
   {
-    q: "O W3Insta funciona com TikTok, Facebook ou WhatsApp?",
-    a: "Não. O W3Insta é feito só para o Instagram: comentários em posts e reels, mensagens diretas e respostas a Stories.",
+    q: "O W3Pulse funciona com TikTok, Facebook ou WhatsApp?",
+    a: "Não. O W3Pulse é feito só para o Instagram: comentários em posts e reels, mensagens diretas e respostas a Stories.",
   },
   {
     q: "Por que algumas mensagens não são enviadas?",
@@ -63,7 +63,7 @@ export default function Home() {
           </h1>
           <p className="hero-sub body-3">
             Quando alguém comenta uma palavra-chave no seu post ou reel, o
-            W3Insta envia uma mensagem privada na hora, com o link que a pessoa
+            W3Pulse envia uma mensagem privada na hora, com o link que a pessoa
             pediu.
           </p>
           <div className="hero-actions">
@@ -128,7 +128,7 @@ export default function Home() {
         </section>
 
         {/* Tagline reveal */}
-        <section className="tagline wrap" aria-label="O que o W3Insta faz">
+        <section className="tagline wrap" aria-label="O que o W3Pulse faz">
           <TaglineReveal
             lines={[
               "Alguém comenta GUIDE.",
@@ -234,7 +234,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="step-text">
-                <h3 className="heading-6">3. O W3Insta cuida do resto</h3>
+                <h3 className="heading-6">3. O W3Pulse cuida do resto</h3>
                 <p className="body-6">
                   Cada comentário novo aciona as suas campanhas. Os envios
                   entram numa fila que respeita os limites do Instagram, tenta
@@ -293,7 +293,7 @@ export default function Home() {
               <div className="cell-text">
                 <h3 className="heading-6">Caixa de entrada</h3>
                 <p className="body-6">
-                  Leia as conversas e responda pelo W3Insta, dentro da janela de
+                  Leia as conversas e responda pelo W3Pulse, dentro da janela de
                   mensagens do Instagram.
                 </p>
               </div>

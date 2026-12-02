@@ -6,8 +6,8 @@ import type { MetadataRoute } from "next";
 // a phone practical.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "W3Insta",
-    short_name: "W3Insta",
+    name: "W3Pulse",
+    short_name: "W3Pulse",
     description: "Instagram comment-to-DM automation",
     start_url: "/overview",
     display: "standalone",

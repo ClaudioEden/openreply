@@ -35,11 +35,11 @@ export function SiteNav({ links }: { links: NavLink[] }) {
             <Link
               href="/"
               className="wordmark"
-              aria-label="Início do W3Insta"
+              aria-label="Início do W3Pulse"
               onClick={() => setOpen(false)}
             >
               <LogoMark className="wordmark-mark" />
-              <span>W3Insta</span>
+              <span>W3Pulse</span>
             </Link>
           </div>
           <nav className="nav-links" aria-label="Main navigation">

@@ -25,7 +25,7 @@ export function SiteFooter() {
           <div>
             <Link href="/" className="wordmark">
               <LogoMark className="wordmark-mark" />
-              <span>W3Insta</span>
+              <span>W3Pulse</span>
             </Link>
             <p className="caption-5">
               Automação de comentários e DMs do Instagram.
@@ -47,7 +47,7 @@ export function SiteFooter() {
           </nav>
         </div>
         <div className="footer-bottom caption-5">
-          <span>© {new Date().getFullYear()} W3Insta · W3PD</span>
+          <span>© {new Date().getFullYear()} W3Pulse · W3PD</span>
         </div>
       </div>
     </footer>

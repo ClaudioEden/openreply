@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 import LegalShell from "@/components/legal-shell";
 
 export const metadata: Metadata = {
-  title: "Data Deletion - W3Insta",
+  title: "Data Deletion - W3Pulse",
   description:
-    "How W3Insta customers can disconnect Instagram and request account or campaign data deletion.",
+    "How W3Pulse customers can disconnect Instagram and request account or campaign data deletion.",
 };
 
 export default function DataDeletionPage() {
   return (
     <LegalShell
       title="Data Deletion"
-      description="Use this page for Meta App Review and customer requests about removing W3Insta account, workspace, Instagram, and campaign data."
+      description="Use this page for Meta App Review and customer requests about removing W3Pulse account, workspace, Instagram, and campaign data."
       updatedAt="May 24, 2026"
     >
       <section>

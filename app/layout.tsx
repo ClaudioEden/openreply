@@ -3,7 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "W3Insta - Automação de comentários e DMs do Instagram",
+  title: "W3Pulse - Automação de comentários e DMs do Instagram",
   description:
     "Envie uma DM no Instagram automaticamente quando alguém comentar uma palavra-chave no seu post ou reel, pela API oficial da Meta.",
   keywords: [
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
-    title: "W3Insta",
+    title: "W3Pulse",
     statusBarStyle: "black-translucent",
   },
   icons: {

@@ -1,4 +1,4 @@
-// The W3Insta mark: a speech bubble with a W cut out of it, for the comment
+// The W3Pulse mark: a speech bubble with a W cut out of it, for the comment
 // that turns into a conversation.
 const BUBBLE =
   "M16 6H48A12 12 0 0 1 60 18V38A12 12 0 0 1 48 50H26L14 60V50A12 12 0 0 1 4 38V18A12 12 0 0 1 16 6Z";

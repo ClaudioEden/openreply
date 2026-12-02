@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Instagram DM Automation for Agencies",
     description:
-      "Manage client Instagram comment-to-DM campaigns with W3Insta agency workspaces.",
+      "Manage client Instagram comment-to-DM campaigns with W3Pulse agency workspaces.",
     url: "/instagram-dm-automation-agencies",
   },
 };
