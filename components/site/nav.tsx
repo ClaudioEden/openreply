@@ -68,18 +68,18 @@ export function SiteNav({
             <Link
               href="/"
               className="wordmark"
-              aria-label="OpenReply home"
+              aria-label="W3Insta home"
               onClick={() => setOpen(false)}
             >
               <LogoMark className="wordmark-mark" />
-              <span>OpenReply</span>
+              <span>W3Insta</span>
             </Link>
             <a
               className="nav-stars"
               href={githubUrl}
               target="_blank"
               rel="noreferrer"
-              aria-label="View OpenReply on GitHub"
+              aria-label="View W3Insta on GitHub"
             >
               <GithubIcon />
               {stars !== null && <span>{formatStars(stars)} stars</span>}

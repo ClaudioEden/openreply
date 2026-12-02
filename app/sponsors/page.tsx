@@ -6,8 +6,8 @@ import { SitePage } from "@/components/site/shell";
 import { zernioLink } from "@/lib/zernio-links";
 
 export const metadata: Metadata = {
-  title: "Sponsors - OpenReply",
-  description: "The companies that support OpenReply.",
+  title: "Sponsors - W3Insta",
+  description: "The companies that support W3Insta.",
 };
 
 export default function SponsorsPage() {
@@ -16,7 +16,7 @@ export default function SponsorsPage() {
       <section className="wrap page-center">
         <h1 className="heading-1">Sponsors</h1>
         <p className="page-center-sub body-3">
-          OpenReply is free and open source. These are the companies that
+          W3Insta is free and open source. These are the companies that
           support it.
         </p>
 
@@ -47,7 +47,7 @@ export default function SponsorsPage() {
         </ul>
 
         <div className="sponsor-contact">
-          <h2 className="heading-5">Want to sponsor OpenReply?</h2>
+          <h2 className="heading-5">Want to sponsor W3Insta?</h2>
           <p className="body-3 muted">
             Email{" "}
             <a className="link-strong" href="mailto:diwennee@gmail.com">

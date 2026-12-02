@@ -6,9 +6,9 @@ import { ContributorsView } from "@/components/site/contributors-view";
 import { SitePage } from "@/components/site/shell";
 
 export const metadata: Metadata = {
-  title: "Contributors - OpenReply",
+  title: "Contributors - W3Insta",
   description:
-    "The people who have contributed code to OpenReply, the free and open source Instagram comment-to-DM tool.",
+    "The people who have contributed code to W3Insta, the free and open source Instagram comment-to-DM tool.",
 };
 
 export default async function ContributorsPage() {
@@ -19,7 +19,7 @@ export default async function ContributorsPage() {
       <section className="wrap page-center">
         <h1 className="heading-1">Contributors</h1>
         <p className="page-center-sub body-3">
-          The people who have contributed code to OpenReply, the free and open
+          The people who have contributed code to W3Insta, the free and open
           source Instagram comment-to-DM tool.
         </p>
 

@@ -37,7 +37,7 @@ export function SiteFooter() {
           <div>
             <Link href="/" className="wordmark">
               <LogoMark className="wordmark-mark" />
-              <span>OpenReply</span>
+              <span>W3Insta</span>
             </Link>
             <p className="caption-5">
               Open source Instagram comment-to-DM automation.
@@ -81,7 +81,6 @@ export function SiteFooter() {
               <a href={GITHUB_URL}>GitHub</a>
               <a href={SETUP_DOCS_URL}>Setup guide</a>
               <Link href="/templates">Templates</Link>
-              <Link href="/brand">Brand</Link>
             </div>
             <div className="footer-col">
               <h4>Legal</h4>
