@@ -3,9 +3,9 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "W3Insta - Open source Instagram comment-to-DM automation",
+  title: "W3Insta - Automação de comentários e DMs do Instagram",
   description:
-    "A free, self-hosted ManyChat alternative. Send an Instagram DM automatically when someone comments a keyword on your post or reel, using the official Meta API.",
+    "Envie uma DM no Instagram automaticamente quando alguém comentar uma palavra-chave no seu post ou reel, pela API oficial da Meta.",
   keywords: [
     "instagram automation",
     "comment to DM",

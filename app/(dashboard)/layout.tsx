@@ -8,7 +8,7 @@ import { ensureWorkspaceForUser } from "@/lib/workspace";
 
 export async function generateMetadata() {
   const { t } = await getI18n();
-  return { title: t("W3Insta - Open source Instagram comment-to-DM automation") };
+  return { title: t("W3Insta - Instagram comment-to-DM automation") };
 }
 
 export default async function DashboardLayout({

@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { GITHUB_API_REPO, parseStars } from "./github-shared";
 import { LogoMark } from "./logo";
-import { ArrowUpRightIcon, GithubIcon } from "./icons";
+import { ArrowUpRightIcon } from "./icons";
 
 export interface NavLink {
   label: string;
@@ -13,40 +12,8 @@ export interface NavLink {
   current?: boolean;
 }
 
-function formatStars(count: number): string {
-  return count >= 1000 ? `${(count / 1000).toFixed(1)}K` : count.toLocaleString();
-}
-
-export function SiteNav({
-  links,
-  githubUrl,
-  stars: serverStars,
-}: {
-  links: NavLink[];
-  githubUrl: string;
-  stars: number | null;
-}) {
+export function SiteNav({ links }: { links: NavLink[] }) {
   const [open, setOpen] = useState(false);
-  // The server could not reach GitHub (rate limited, usually), so ask from the
-  // visitor's browser instead.
-  const [browserStars, setBrowserStars] = useState<number | null>(null);
-  const stars = serverStars ?? browserStars;
-
-  useEffect(() => {
-    if (serverStars !== null) return;
-    let cancelled = false;
-    fetch(GITHUB_API_REPO, { headers: { Accept: "application/vnd.github+json" } })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        const count = parseStars(data);
-        if (!cancelled && count !== null) setBrowserStars(count);
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, [serverStars]);
-
   useEffect(() => {
     if (!open) return;
     document.body.style.overflow = "hidden";
@@ -68,22 +35,12 @@ export function SiteNav({
             <Link
               href="/"
               className="wordmark"
-              aria-label="W3Insta home"
+              aria-label="Início do W3Insta"
               onClick={() => setOpen(false)}
             >
               <LogoMark className="wordmark-mark" />
               <span>W3Insta</span>
             </Link>
-            <a
-              className="nav-stars"
-              href={githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="View W3Insta on GitHub"
-            >
-              <GithubIcon />
-              {stars !== null && <span>{formatStars(stars)} stars</span>}
-            </a>
           </div>
           <nav className="nav-links" aria-label="Main navigation">
             {links.map((link) =>
@@ -104,17 +61,17 @@ export function SiteNav({
           </nav>
           <div className="nav-cta">
             <Link className="nav-signin" href="/login">
-              Sign in
+              Entrar
             </Link>
             <Link className="btn button-sm nav-get-started" href="/login">
-              Get started <ArrowUpRightIcon />
+              Começar <ArrowUpRightIcon />
             </Link>
             <button
               type="button"
               className="nav-toggle"
               aria-expanded={open}
               aria-controls="nav-panel"
-              aria-label={open ? "Close menu" : "Open menu"}
+              aria-label={open ? "Fechar menu" : "Abrir menu"}
               onClick={() => setOpen((value) => !value)}
             >
               <span />
@@ -163,7 +120,7 @@ export function SiteNav({
             tabIndex={open ? 0 : -1}
             onClick={() => setOpen(false)}
           >
-            Get started <ArrowUpRightIcon />
+            Começar <ArrowUpRightIcon />
           </Link>
           <Link
             href="/login"
@@ -171,7 +128,7 @@ export function SiteNav({
             tabIndex={open ? 0 : -1}
             onClick={() => setOpen(false)}
           >
-            Sign in
+            Entrar
           </Link>
         </div>
       </div>

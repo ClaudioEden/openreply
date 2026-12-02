@@ -1,32 +1,20 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { geist, inter } from "./font";
-import {
-  GITHUB_URL,
-  SETUP_DOCS_URL,
-  getGitHubStars,
-} from "./github";
-import { DiscordIcon, GithubIcon, XLogoIcon } from "./icons";
 import { LogoMark } from "./logo";
 import { SiteNav, type NavLink } from "./nav";
-import { SponsorCredit } from "./sponsor";
 import "@/app/site.css";
 
 export const siteClass = `site ${geist.className} ${inter.variable}`;
 
 export async function SiteHeader({ active }: { active?: string }) {
-  const stars = await getGitHubStars();
   const links: NavLink[] = [
-    { label: "How it works", href: "/#how" },
-    { label: "Self-host it", href: "/#setup" },
-    {
-      label: "Contributors",
-      href: "/contributors",
-      current: active === "contributors",
-    },
-    { label: "Sponsors", href: "/sponsors", current: active === "sponsors" },
+    { label: "Como funciona", href: "/#how" },
+    { label: "Recursos", href: "/#features" },
+    { label: "Modelos", href: "/templates", current: active === "templates" },
+    { label: "Perguntas", href: "/#faq" },
   ];
-  return <SiteNav links={links} githubUrl={GITHUB_URL} stars={stars} />;
+  return <SiteNav links={links} />;
 }
 
 export function SiteFooter() {
@@ -40,64 +28,26 @@ export function SiteFooter() {
               <span>W3Insta</span>
             </Link>
             <p className="caption-5">
-              Open source Instagram comment-to-DM automation.
+              Automação de comentários e DMs do Instagram.
             </p>
-            <ul className="footer-social">
-              <li>
-                <a
-                  href="https://github.com/diwennee"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="GitHub"
-                >
-                  <GithubIcon />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://x.com/diwennee"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="X"
-                >
-                  <XLogoIcon />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://discord.gg/p8DCB3USpM"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Discord"
-                >
-                  <DiscordIcon />
-                </a>
-              </li>
-            </ul>
           </div>
-          <nav className="footer-cols" aria-label="Footer navigation">
+          <nav className="footer-cols" aria-label="Navegação do rodapé">
             <div className="footer-col">
-              <h4>Project</h4>
-              <a href={GITHUB_URL}>GitHub</a>
-              <a href={SETUP_DOCS_URL}>Setup guide</a>
-              <Link href="/templates">Templates</Link>
+              <h4>Produto</h4>
+              <Link href="/#how">Como funciona</Link>
+              <Link href="/templates">Modelos</Link>
+              <Link href="/login">Entrar</Link>
             </div>
             <div className="footer-col">
               <h4>Legal</h4>
-              <Link href="/privacy">Privacy</Link>
-              <Link href="/terms">Terms</Link>
-              <Link href="/data-deletion">Data deletion</Link>
+              <Link href="/privacy">Privacidade</Link>
+              <Link href="/terms">Termos</Link>
+              <Link href="/data-deletion">Exclusão de dados</Link>
             </div>
           </nav>
         </div>
         <div className="footer-bottom caption-5">
-          <span>
-            MIT licensed · Built by{" "}
-            <a className="link-strong" href="https://diwenhuang.ca">
-              Diwen Huang
-            </a>
-          </span>
-          <SponsorCredit placement="landing-footer" />
+          <span>© {new Date().getFullYear()} W3Insta · W3PD</span>
         </div>
       </div>
     </footer>
@@ -114,7 +64,7 @@ export function SitePage({
   return (
     <div className={siteClass}>
       <a className="skip button-sm" href="#main">
-        Skip to content
+        Pular para o conteúdo
       </a>
       <SiteHeader active={active} />
       <main id="main">{children}</main>
