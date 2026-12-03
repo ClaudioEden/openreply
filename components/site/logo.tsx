@@ -1,11 +1,12 @@
-// The OpenReply mark: two circles with their overlap cut out. A small one sits
-// at the top right of a larger one, the way OR is drawn in a set diagram: the
-// post, and the reply.
-const RING = (cx: number, cy: number, r: number) =>
-  `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+// The W3Pulse mark: a speech bubble with a W cut out of it, for the comment
+// that turns into a conversation.
+const BUBBLE =
+  "M16 6H48A12 12 0 0 1 60 18V38A12 12 0 0 1 48 50H26L14 60V50A12 12 0 0 1 4 38V18A12 12 0 0 1 16 6Z";
+const W =
+  "M14 16H19.5L24 32L29 16H35L40 32L44.5 16H50L43 40H37.5L32 23.5L26.5 40H21Z";
 
-export const LOGO_PATH = `${RING(26, 38, 24)}${RING(45, 21, 15)}`;
-export const LOGO_VIEWBOX = "2 6 58 56";
+export const LOGO_PATH = `${BUBBLE}${W}`;
+export const LOGO_VIEWBOX = "2 4 60 58";
 
 export function LogoMark({ className }: { className?: string }) {
   return (

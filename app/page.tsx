@@ -1,15 +1,9 @@
 import type { Metadata } from "next";
-import { zernioLink } from "@/lib/zernio-links";
-import {
-  GITHUB_URL,
-  SETUP_DOCS_URL,
-  ZERNIO_DOCS_URL,
-} from "@/components/site/github";
+import Link from "next/link";
 import {
   ArrowDownIcon,
   ArrowUpRightIcon,
   CheckIcon,
-  StarIcon,
 } from "@/components/site/icons";
 import {
   DmBubbles,
@@ -22,69 +16,34 @@ import { Carousel } from "@/components/site/carousel";
 import { Faq } from "@/components/site/faq";
 import { Reveal, TaglineReveal } from "@/components/site/reveal";
 import { SiteFooter, SiteHeader, siteClass } from "@/components/site/shell";
-import { SponsorCredit } from "@/components/site/sponsor";
-import { DemoNotice } from "@/components/demo-notice";
 import "./site.css";
 
 export const metadata: Metadata = {
-  title: "OpenReply - Open source Instagram comment-to-DM automation",
+  title: "W3Pulse - Automação de comentários e DMs do Instagram",
   description:
-    "A free, self-hosted ManyChat alternative. Turn Instagram keyword comments into automatic private replies. Connect through your own Meta app or optional paid provider Zernio.",
+    "Transforme comentários com palavra-chave no Instagram em respostas privadas automáticas, com links rastreados, inbox e relatórios. Pela API oficial do Instagram.",
 };
 
 const faqs: Array<{ q: string; a: React.ReactNode }> = [
   {
-    q: "Is OpenReply free?",
-    a: "Yes. OpenReply is MIT-licensed software with no software subscription or seat limits. You pay for your own infrastructure and any optional services you choose, including Zernio.",
+    q: "Quais contas do Instagram posso conectar?",
+    a: "Contas profissionais: Business ou Creator. Contas pessoais não são suportadas, porque a API oficial do Instagram só atende contas profissionais.",
   },
   {
-    q: "Can I use the public demo to send DMs?",
-    a: (
-      <>
-        No. Deploy your own instance first. The public demo shows the interface;
-        it is not a hosted automation service. The{" "}
-        <a href={SETUP_DOCS_URL}>setup guide</a> walks through both processes,
-        the databases, and your provider choice.
-      </>
-    ),
+    q: "Preciso passar a senha do meu Instagram?",
+    a: "Não. A conexão é feita pelo login oficial da Meta. O W3Pulse nunca pede nem guarda a sua senha.",
   },
   {
-    q: "Do I need Zernio?",
-    a: (
-      <>
-        No. Zernio is an optional paid connection provider and sponsor. It can
-        spare you setting up your own Meta app, while OpenReply still runs on
-        your infrastructure. The direct Meta path stays available.{" "}
-        <a
-          href={zernioLink({ placement: "landing-faq" })}
-          rel="sponsored noopener noreferrer"
-          target="_blank"
-        >
-          Learn about Zernio
-        </a>
-        .
-      </>
-    ),
+    q: "O W3Pulse funciona com TikTok, Facebook ou WhatsApp?",
+    a: "Não. O W3Pulse é feito só para o Instagram: comentários em posts e reels, mensagens diretas e respostas a Stories.",
   },
   {
-    q: "Does it work with TikTok, Facebook, or WhatsApp?",
-    a: "No. OpenReply is built for Instagram only. It handles comments on posts and reels, direct messages, and text replies to Stories.",
+    q: "Por que algumas mensagens não são enviadas?",
+    a: "O Instagram tem regras próprias. Uma resposta privada só pode ser enviada uma vez por comentário, e uma DM comum só pode ir para quem falou com a sua conta nas últimas 24 horas. O registro de entregas mostra o motivo de cada envio que não saiu.",
   },
   {
-    q: "Which Instagram accounts can I connect?",
-    a: "Instagram Business and Creator accounts. Personal accounts are not supported. Connections use the official API, and Instagram’s platform policies still apply.",
-  },
-  {
-    q: "Are there differences between providers?",
-    a: (
-      <>
-        Yes. With Zernio, the post picker shows the latest 25 posts. Reporting
-        needs its analytics add-on and synced data, and follower snapshots can
-        be up to 24 hours old. Inbox previews are omitted when message direction
-        is unavailable; opening threads and replying are supported. Read the{" "}
-        <a href={ZERNIO_DOCS_URL}>provider guide</a> before choosing.
-      </>
-    ),
+    q: "Posso responder publicamente no comentário também?",
+    a: "Sim. Cada campanha pode publicar uma resposta no próprio comentário, além da mensagem privada, com variações para não repetir sempre o mesmo texto.",
   },
 ];
 
@@ -92,61 +51,54 @@ export default function Home() {
   return (
     <div id="top" className={siteClass}>
       <a className="skip button-sm" href="#main">
-        Skip to content
+        Pular para o conteúdo
       </a>
-      <DemoNotice variant="banner" />
       <SiteHeader />
       <main id="main">
         {/* Hero */}
         <section className="wrap hero">
           <h1 className="heading-1">
-            Turn Instagram comments
-            <br className="desktop-break" /> into private replies.
+            Transforme comentários
+            <br className="desktop-break" /> em conversas no direct.
           </h1>
           <p className="hero-sub body-3">
-            When someone comments a keyword on your post or reel, OpenReply
-            sends them a DM automatically. Free, open source, self-hosted.
+            Quando alguém comenta uma palavra-chave no seu post ou reel, o
+            W3Pulse envia uma mensagem privada na hora, com o link que a pessoa
+            pediu.
           </p>
           <div className="hero-actions">
-            <a className="btn btn-primary btn-lg button-md" href={SETUP_DOCS_URL}>
-              Set up OpenReply <ArrowUpRightIcon />
-            </a>
+            <Link className="btn btn-primary btn-lg button-md" href="/login">
+              Começar agora <ArrowUpRightIcon />
+            </Link>
             <a className="link button-sm" href="#how">
-              See how it works <ArrowDownIcon />
+              Veja como funciona <ArrowDownIcon />
             </a>
-          </div>
-          <a className="hero-stars body-5" href={GITHUB_URL}>
-            <StarIcon />
-            The most starred open source ManyChat alternative on GitHub
-          </a>
-          <div className="hero-sponsor">
-            <SponsorCredit placement="landing-hero" />
           </div>
 
           <div
             className="stage"
             role="group"
-            aria-label="A comment on an Instagram post becomes a private DM"
+            aria-label="Um comentário num post do Instagram vira uma mensagem privada"
           >
-            <Carousel className="stage-track" label="Comment and reply">
+            <Carousel className="stage-track" label="Comentário e resposta">
               <div className="stage-col stage-col-left">
                 <div className="stage-wrap">
                   <InstagramPost />
                 </div>
                 <div className="stage-cap">
                   <span className="stage-chip caption-4">
-                    Keyword <code>GUIDE</code> matched
+                    Palavra-chave <code>GUIDE</code> encontrada
                   </span>
                 </div>
               </div>
               <div className="stage-mid">
                 <span className="stage-chip caption-4">
-                  Keyword <code>GUIDE</code> matched
+                  Palavra-chave <code>GUIDE</code> encontrada
                 </span>
                 <span className="stage-line" aria-hidden="true" />
-                <span className="stage-chip caption-4">Private reply</span>
+                <span className="stage-chip caption-4">Resposta privada</span>
                 <span className="stage-note caption-5">
-                  Sent through the official Instagram API
+                  Enviada pela API oficial do Instagram
                 </span>
               </div>
               <div className="stage-col stage-col-right">
@@ -154,9 +106,9 @@ export default function Home() {
                   <InstagramDm />
                 </div>
                 <div className="stage-cap">
-                  <span className="stage-chip caption-4">Private reply</span>
+                  <span className="stage-chip caption-4">Resposta privada</span>
                   <span className="stage-note caption-5">
-                    Sent through the official Instagram API
+                    Enviada pela API oficial do Instagram
                   </span>
                 </div>
               </div>
@@ -164,24 +116,24 @@ export default function Home() {
           </div>
 
           <p className="hero-support caption-4">
-            Instagram only. Works with Business and Creator accounts, on post
-            and reel comments, DMs, and Story replies.
+            Só Instagram. Funciona com contas Business e Creator, em comentários
+            de posts e reels, DMs e respostas a Stories.
           </p>
           <ul className="hero-proof">
-            <li>MIT licensed</li>
-            <li>Official Instagram API</li>
-            <li>No password sharing</li>
-            <li>Your campaigns, in your database</li>
+            <li>API oficial do Instagram</li>
+            <li>Sem compartilhar senha</li>
+            <li>Links rastreados</li>
+            <li>Relatórios por campanha</li>
           </ul>
         </section>
 
         {/* Tagline reveal */}
-        <section className="tagline wrap" aria-label="What OpenReply does">
+        <section className="tagline wrap" aria-label="O que o W3Pulse faz">
           <TaglineReveal
             lines={[
-              "Someone comments GUIDE.",
-              "The link is in their inbox",
-              "before they scroll to the next post.",
+              "Alguém comenta GUIDE.",
+              "O link já está no direct",
+              "antes de a pessoa rolar para o próximo post.",
             ]}
           />
         </section>
@@ -189,25 +141,16 @@ export default function Home() {
         {/* How it works */}
         <section id="how" className="section wrap" style={{ scrollMarginTop: 96 }}>
           <Reveal className="section-head">
-            <h2 className="heading-4">How it works</h2>
+            <h2 className="heading-4">Como funciona</h2>
             <p className="body-3">
-              Send a product link or your latest guide when someone comments.
-              You decide what starts the conversation and what happens next.
+              Mande o link do produto ou o seu material mais recente quando
+              alguém comentar. Você decide o que inicia a conversa e o que
+              acontece depois.
             </p>
           </Reveal>
           <div className="steps">
             <Reveal className="step">
               <div className="step-visual">
-                <div className="app-provider">
-                  <div className="on">
-                    <p className="title-5">Zernio</p>
-                    <p className="caption-5 muted">Managed connection</p>
-                  </div>
-                  <div>
-                    <p className="title-5">Your Meta app</p>
-                    <p className="caption-5 muted">Direct connection</p>
-                  </div>
-                </div>
                 <div className="app-card">
                   <div className="app-row">
                     <span className="app-avatar caption-3">S</span>
@@ -216,16 +159,16 @@ export default function Home() {
                       <span className="caption-5 sub">Instagram Business</span>
                     </div>
                     <span className="app-pill app-pill-ok caption-4">
-                      <CheckIcon /> Connected
+                      <CheckIcon /> Conectada
                     </span>
                   </div>
                 </div>
               </div>
               <div className="step-text">
-                <h3 className="heading-6">1. Connect your account</h3>
+                <h3 className="heading-6">1. Conecte sua conta</h3>
                 <p className="body-6">
-                  Choose Zernio or your own Meta app, then connect an Instagram
-                  Business or Creator account.
+                  Entre com o seu e-mail e conecte uma conta Business ou Creator
+                  do Instagram pelo login oficial da Meta.
                 </p>
               </div>
             </Reveal>
@@ -237,31 +180,31 @@ export default function Home() {
                       <i />
                     </span>
                     <div>
-                      <span className="title-4">Campaign: New drop</span>
+                      <span className="title-4">Campanha: Lançamento</span>
                       <span className="caption-5 sub">@sunday.studio</span>
                     </div>
                   </div>
                   <div>
-                    <p className="app-label">Keywords</p>
+                    <p className="app-label">Palavras-chave</p>
                     <div className="app-chips">
-                      <span className="app-chip">GUIDE</span>
+                      <span className="app-chip">QUERO</span>
                       <span className="app-chip">LINK</span>
                     </div>
                   </div>
                   <div>
-                    <p className="app-label">Private reply</p>
+                    <p className="app-label">Resposta privada</p>
                     <div className="app-field caption-2">
-                      Hey {"{username}"}! Here’s the link 👇
+                      Oi {"{username}"}! Aqui está o link 👇
                     </div>
                   </div>
                 </div>
               </div>
               <div className="step-text">
-                <h3 className="heading-6">2. Set up a campaign</h3>
+                <h3 className="heading-6">2. Crie uma campanha</h3>
                 <p className="body-6">
-                  Pick a post or reel, add keywords, and write the private
-                  reply. Add a public reply or tracked link buttons if you need
-                  them.
+                  Escolha um post ou reel, adicione palavras-chave e escreva a
+                  resposta privada. Se quiser, inclua uma resposta pública e
+                  botões com links rastreados.
                 </p>
               </div>
             </Reveal>
@@ -269,10 +212,10 @@ export default function Home() {
               <div className="step-visual">
                 <div className="app-card log-table">
                   {[
-                    ["maya.creates", "GUIDE! need this", "Sent", "ok"],
-                    ["jordan.wells", "GUIDE please", "Sent", "ok"],
-                    ["tessa.lin", "Love this", "Skipped", "warn"],
-                    ["rafael.n", "GUIDE", "Retrying", "warn"],
+                    ["maya.creates", "QUERO! preciso", "Enviada", "ok"],
+                    ["jordan.wells", "quero por favor", "Enviada", "ok"],
+                    ["tessa.lin", "Amei isso", "Ignorado", "warn"],
+                    ["rafael.n", "QUERO", "Tentando de novo", "warn"],
                   ].map(([name, text, status, tone]) => (
                     <div key={name} className="log-row">
                       <div>
@@ -291,11 +234,11 @@ export default function Home() {
                 </div>
               </div>
               <div className="step-text">
-                <h3 className="heading-6">3. OpenReply handles the rest</h3>
+                <h3 className="heading-6">3. O W3Pulse cuida do resto</h3>
                 <p className="body-6">
-                  Incoming events trigger your campaigns. A background worker
-                  queues, rate-limits, and logs each send, with retries and
-                  comment reconciliation.
+                  Cada comentário novo aciona as suas campanhas. Os envios
+                  entram numa fila que respeita os limites do Instagram, tenta
+                  de novo quando falha e registra tudo.
                 </p>
               </div>
             </Reveal>
@@ -309,9 +252,9 @@ export default function Home() {
           style={{ scrollMarginTop: 96, paddingTop: 16 }}
         >
           <Reveal className="section-head">
-            <h2 className="heading-4">Features</h2>
+            <h2 className="heading-4">Recursos</h2>
           </Reveal>
-          <Carousel className="bento" label="Features">
+          <Carousel className="bento" label="Recursos">
             <Reveal className="cell cell-a">
               <div className="cell-visual cell-visual-split">
                 <DmPanel>
@@ -322,10 +265,10 @@ export default function Home() {
                 </DmPanel>
               </div>
               <div className="cell-text">
-                <h3 className="heading-6">Custom reply messages</h3>
+                <h3 className="heading-6">Mensagens personalizadas</h3>
                 <p className="body-6">
-                  Write your own messages, personalize with a username, and use
-                  up to two tracked link buttons.
+                  Escreva as suas mensagens, personalize com o nome de usuário e
+                  use até dois botões com links rastreados.
                 </p>
               </div>
             </Reveal>
@@ -336,10 +279,10 @@ export default function Home() {
                 </DmPanel>
               </div>
               <div className="cell-text">
-                <h3 className="heading-6">Multiple triggers</h3>
+                <h3 className="heading-6">Vários gatilhos</h3>
                 <p className="body-6">
-                  Trigger campaigns from post comments, incoming DMs, and text
-                  replies to Stories.
+                  Dispare campanhas por comentários, por DMs recebidas e por
+                  respostas em texto aos seus Stories.
                 </p>
               </div>
             </Reveal>
@@ -348,10 +291,10 @@ export default function Home() {
                 <InboxList />
               </div>
               <div className="cell-text">
-                <h3 className="heading-6">Inbox</h3>
+                <h3 className="heading-6">Caixa de entrada</h3>
                 <p className="body-6">
-                  Read conversations and reply from OpenReply, within
-                  Instagram’s messaging window.
+                  Leia as conversas e responda pelo W3Pulse, dentro da janela de
+                  mensagens do Instagram.
                 </p>
               </div>
             </Reveal>
@@ -359,10 +302,10 @@ export default function Home() {
               <div className="cell-visual cell-visual-split">
                 <div className="app-card log-table" style={{ width: "100%" }}>
                   {[
-                    ["Sent", "maya.creates", "9:41 AM", "ok"],
-                    ["Skipped", "Not a keyword match", "9:38 AM", "warn"],
-                    ["Failed", "Outside the 24 hour window", "9:12 AM", "bad"],
-                    ["Sent", "jordan.wells", "9:09 AM", "ok"],
+                    ["Enviada", "maya.creates", "9:41", "ok"],
+                    ["Ignorado", "Sem palavra-chave", "9:38", "warn"],
+                    ["Falhou", "Fora da janela de 24 horas", "9:12", "bad"],
+                    ["Enviada", "jordan.wells", "9:09", "ok"],
                   ].map(([status, detail, time, tone], i) => (
                     <div key={i} className="log-row">
                       <div>
@@ -386,13 +329,13 @@ export default function Home() {
                 <div className="app-card" style={{ width: "100%" }}>
                   <div className="app-row">
                     <p className="app-label" style={{ margin: 0, flex: 1 }}>
-                      Tracked links
+                      Links rastreados
                     </p>
-                    <span className="caption-5 muted">Campaign: New drop</span>
+                    <span className="caption-5 muted">Campanha: Lançamento</span>
                   </div>
                   {[
-                    ["Shop the new drop", "Button 1", "128", "9.4%"],
-                    ["Read the guide", "Button 2", "47", "3.5%"],
+                    ["Compre a coleção", "Botão 1", "128", "9,4%"],
+                    ["Leia o guia", "Botão 2", "47", "3,5%"],
                   ].map(([label, button, clicks, ctr]) => (
                     <div key={label} className="log-row">
                       <div>
@@ -400,131 +343,30 @@ export default function Home() {
                         <span className="caption-5 sub">{button}</span>
                       </div>
                       <div className="stat">
-                        <strong className="title-4">{clicks} clicks</strong>
+                        <strong className="title-4">{clicks} cliques</strong>
                         <span className="caption-5 sub">{ctr} CTR</span>
                       </div>
                     </div>
                   ))}
-                  <p className="caption-5 muted">1,362 private replies sent</p>
+                  <p className="caption-5 muted">1.362 respostas privadas enviadas</p>
                 </div>
               </div>
               <div className="cell-text">
-                <h3 className="heading-6">Delivery logs</h3>
+                <h3 className="heading-6">Registro de entregas</h3>
                 <p className="body-6">
-                  See sent, skipped, and failed messages, with reasons. Follow
-                  tracked link clicks back to a campaign.
+                  Veja o que foi enviado, ignorado ou falhou, com o motivo. Acompanhe
+                  os cliques nos links de cada campanha.
                 </p>
               </div>
             </Reveal>
           </Carousel>
         </section>
 
-        {/* Open source */}
-        <section className="section wrap" style={{ paddingTop: 16 }}>
-          <Reveal className="band">
-            <div>
-              <h2 className="heading-4">Open code you can inspect.</h2>
-              <p className="body-6">
-                OpenReply owns the campaigns, keyword matching, queues, retries,
-                logs, and inbox. Your connection provider handles the Instagram
-                API.
-              </p>
-              <a href={GITHUB_URL} className="link button-sm">
-                Explore the source <ArrowUpRightIcon />
-              </a>
-            </div>
-            <div className="runtime">
-              <div>
-                <span className="mono">Web app</span>
-                <strong className="body-2">Next.js + React</strong>
-                <span>Dashboard & incoming events</span>
-              </div>
-              <div>
-                <span className="mono">Background worker</span>
-                <strong className="body-2">Node.js + BullMQ</strong>
-                <span>Queued delivery & reconciliation</span>
-              </div>
-              <div>
-                <span className="mono">Your data</span>
-                <strong className="body-2">PostgreSQL + Redis</strong>
-                <span>Campaigns, accounts, logs & queue</span>
-              </div>
-            </div>
-          </Reveal>
-        </section>
-
-        {/* Setup */}
-        <section id="setup" className="section wrap" style={{ scrollMarginTop: 96, paddingTop: 16 }}>
-          <Reveal className="section-head">
-            <h2 className="heading-4">Self-host OpenReply. Choose your connection.</h2>
-            <p className="body-3">
-              Both options need your own web app, background worker, PostgreSQL,
-              and Redis. OpenReply is free software; hosting and provider costs
-              are separate.
-            </p>
-          </Reveal>
-          <div className="providers">
-            <Reveal className="provider provider-rec">
-              <h3 className="heading-6">Connect with Zernio</h3>
-              <span className="provider-tag caption-5">
-                Recommended for simpler setup
-              </span>
-              <p className="body-6">
-                Use Zernio’s managed Instagram connection instead of creating
-                and reviewing your own Meta app. Save an API key in Settings,
-                choose a profile, and connect your account.
-              </p>
-              <ul className="body-6">
-                <li>No Meta app secrets to configure in OpenReply</li>
-                <li>OpenReply registers the webhook for you</li>
-                <li>Optional paid service and project sponsor</li>
-              </ul>
-              <div className="provider-links">
-                <a
-                  className="link button-sm"
-                  href={zernioLink({ placement: "landing-setup" })}
-                  rel="sponsored noopener noreferrer"
-                  target="_blank"
-                >
-                  Explore Zernio <ArrowUpRightIcon />
-                </a>
-                <a className="link-strong caption-5" href={ZERNIO_DOCS_URL}>
-                  Read setup & feature limits
-                </a>
-              </div>
-            </Reveal>
-            <Reveal className="provider" delay={80}>
-              <h3 className="heading-6">Use your own Meta app</h3>
-              <span className="provider-tag caption-5">Direct connection</span>
-              <p className="body-6">
-                Connect directly through Meta. Create your app, configure
-                Instagram Login and webhooks, and manage platform credentials
-                yourself.
-              </p>
-              <ul className="body-6">
-                <li>Bring your own Meta app and secrets</li>
-                <li>Handle App Review where required</li>
-                <li>No Zernio account or subscription needed</li>
-              </ul>
-              <div className="provider-links">
-                <a className="link button-sm" href={`${SETUP_DOCS_URL}#the-meta-app`}>
-                  Follow the direct Meta guide <ArrowUpRightIcon />
-                </a>
-              </div>
-            </Reveal>
-          </div>
-          <p className="setup-note caption-5">
-            Instagram’s account requirements, permissions, messaging windows,
-            and rate limits apply with either provider. Existing accounts are
-            never automatically migrated.
-          </p>
-        </section>
-
         {/* FAQ */}
-        <section className="section wrap" style={{ paddingTop: 16 }}>
+        <section id="faq" className="section wrap" style={{ scrollMarginTop: 96, paddingTop: 16 }}>
           <div className="faq">
             <Reveal>
-              <h2 className="heading-4">FAQ</h2>
+              <h2 className="heading-4">Perguntas frequentes</h2>
             </Reveal>
             <Reveal delay={80}>
               <Faq items={faqs} />
@@ -535,17 +377,15 @@ export default function Home() {
         {/* Closing */}
         <section className="closing wrap">
           <Reveal>
-            <h2 className="heading-3">Set up your first campaign</h2>
+            <h2 className="heading-3">Crie a sua primeira campanha</h2>
             <p className="body-3">
-              Clone it, connect Instagram, and write your first reply.
+              Conecte o Instagram, escolha um post e escreva a sua primeira
+              resposta.
             </p>
             <div className="hero-actions">
-              <a className="btn btn-primary btn-lg button-md" href={SETUP_DOCS_URL}>
-                Set up OpenReply <ArrowUpRightIcon />
-              </a>
-              <a className="link button-sm" href={GITHUB_URL}>
-                Star on GitHub <ArrowUpRightIcon />
-              </a>
+              <Link className="btn btn-primary btn-lg button-md" href="/login">
+                Começar agora <ArrowUpRightIcon />
+              </Link>
             </div>
           </Reveal>
         </section>
